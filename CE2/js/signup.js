@@ -1,1 +1,34 @@
-document.addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('signup-form'),e=document.getElementById('auth-error'),b=document.getElementById('submit-btn');RouteForge.seed();document.querySelectorAll('.auth-pw-toggle').forEach(t=>t.onclick=()=>{const x=document.getElementById(t.dataset.target);x.type=x.type==='password'?'text':'password'});f.addEventListener('submit',ev=>{ev.preventDefault();e.style.display='none';const name=(document.getElementById('name')?.value||'New User').trim(),email=document.getElementById('email').value.trim().toLowerCase(),phone=document.getElementById('phone')?.value.trim()||'',pw=document.getElementById('password').value,cp=document.getElementById('confirm-password').value;if(!name||!email||!pw)return(e.textContent='Please complete all required fields.',e.style.display='block');if(pw.length<8)return(e.textContent='Password must be at least 8 characters.',e.style.display='block');if(pw!==cp)return(e.textContent='Passwords do not match.',e.style.display='block');if(RouteForge.users().some(u=>u.email.toLowerCase()===email))return(e.textContent='An account with this email already exists.',e.style.display='block');const u={id:RouteForge.uid('user'),name,email,phone,password:pw,role:'user',status:'active',createdAt:new Date().toISOString().slice(0,10)};RouteForge.write(RouteForge.KEYS.users,[...RouteForge.users(),u]);RouteForge.setCurrent(u);b.disabled=true;location.href='dashboard.html'})});
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('signup-form');
+  const errorBox = document.getElementById('auth-error');
+  const button = document.getElementById('submit-btn');
+  document.querySelectorAll('.auth-pw-toggle').forEach(toggle => toggle.onclick = () => {
+    const input = document.getElementById(toggle.dataset.target);
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    errorBox.style.display = 'none';
+    const name = (document.getElementById('name')?.value || '').trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const phone = document.getElementById('phone')?.value.trim() || '';
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    if (!name || !email || !password) return showError('Please complete all required fields.');
+    if (password.length < 8) return showError('Password must be at least 8 characters.');
+    if (password !== confirmPassword) return showError('Passwords do not match.');
+    button.disabled = true;
+    try {
+      const result = await RouteForgeAPI.signup({ name, email, phone, password });
+      RouteForge.setCurrent(result.user);
+      location.href = 'dashboard.html';
+    } catch (error) {
+      showError(error.message);
+    }
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+      button.disabled = false;
+    }
+  });
+});

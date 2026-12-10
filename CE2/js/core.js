@@ -59,9 +59,9 @@
       mk('route_demo3','user_riya','City Collection',-.003)
     ]);
   }
-  function current(){const id=localStorage.getItem(KEYS.current);return users().find(u=>u.id===id)||null}
-  function setCurrent(u){localStorage.setItem(KEYS.current,u.id)}
-  function logout(){localStorage.removeItem(KEYS.current);location.href='index.html'}
+  function current(){const id=localStorage.getItem(KEYS.current);let apiUser=null;try{apiUser=JSON.parse(localStorage.getItem('routeforge_api_user')||'null')}catch{}if(apiUser&&apiUser.id===id)return apiUser;return users().find(u=>u.id===id)||null}
+  function setCurrent(u){localStorage.setItem(KEYS.current,u.id);if(u&&u.email){try{const cached=JSON.parse(localStorage.getItem('routeforge_api_user')||'null');if(!cached||cached.id!==u.id)localStorage.setItem('routeforge_api_user',JSON.stringify(u))}catch{localStorage.setItem('routeforge_api_user',JSON.stringify(u))}}}
+  function logout(){localStorage.removeItem(KEYS.current);localStorage.removeItem('routeforge_token');localStorage.removeItem('routeforge_api_user');location.href='index.html'}
   function requireUser(role){const u=current();if(!u){location.href='login.html?next='+encodeURIComponent(location.pathname);return null}if(role&&u.role!==role){location.href=u.role==='admin'?'admin-dashboard.html':'dashboard.html';return null}return u}
   function saveUser(u){write(KEYS.users,users().map(x=>x.id===u.id?u:x))}
   function toast(msg,type='info'){let c=document.getElementById('toast-container');if(!c){c=document.createElement('div');c.id='toast-container';document.body.appendChild(c)}const e=document.createElement('div');e.className=`toast toast-${type}`;e.textContent=msg;c.appendChild(e);setTimeout(()=>e.remove(),3200)}

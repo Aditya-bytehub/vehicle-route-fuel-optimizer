@@ -1,7 +1,8 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const u = RouteForge.requireUser(); if (!u) return;
   RouteForge.pageChrome('Plan a Route', 'Build a delivery plan with addresses, priorities, time windows and vehicle constraints.', 'plan');
-  const vehicles = RouteForge.vehicles().filter(v => v.userId === u.id);
+  let vehicles = RouteForge.vehicles().filter(v => v.userId === u.id);
+  try { const data = await RouteForgeAPI.getVehicles(); vehicles = data.vehicles || []; RouteForge.write(RouteForge.KEYS.vehicles, vehicles); } catch (e) { RouteForge.toast(`Could not load vehicles from server: ${e.message}`, 'error'); }
   const sel = document.getElementById('vehicle');
   sel.innerHTML = vehicles.map(v => `<option value="${v.id}">${RouteForge.esc(v.name)} · ${v.mileage} km/L · ${v.speed} km/h · ${v.capacity} kg</option>`).join('') || '<option value="">Add a vehicle first</option>';
   let stops = [];

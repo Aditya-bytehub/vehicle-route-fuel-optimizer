@@ -72,10 +72,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   const saveButton = document.getElementById('save-route');
   const alreadySaved = RouteForge.routes().some(x => x.id === r.id && x.userId === u.id);
   if (alreadySaved) { saveButton.disabled = true; saveButton.textContent = 'Saved ✓'; }
-  saveButton.onclick = () => {
-    const rs = RouteForge.routes().filter(x => x.id !== r.id);
-    RouteForge.write(RouteForge.KEYS.routes, [...rs, RouteForge.read(RouteForge.KEYS.draft, r)]);
-    RouteForge.toast('Route saved successfully', 'success'); saveButton.disabled = true; saveButton.textContent = 'Saved ✓';
+  saveButton.onclick = async () => {
+    saveButton.disabled = true;
+    const routeToSave = { ...RouteForge.read(RouteForge.KEYS.draft, r), userId: u.id };
+    try {
+      const saved = await RouteForgeAPI.createRoute(routeToSave);
+      const databaseRoute = saved.route;
+      const localRoute = { ...databaseRoute, id: databaseRoute._id, userId: u.id };
+      const rs = RouteForge.routes().filter(x => x.id !== r.id && x.id !== localRoute.id);
+      RouteForge.write(RouteForge.KEYS.routes, [...rs, localRoute]);
+      RouteForge.write(RouteForge.KEYS.draft, localRoute);
+      RouteForge.toast('Route saved to MongoDB successfully', 'success');
+      saveButton.textContent = 'Saved ✓';
+    } catch (error) {
+      saveButton.disabled = false;
+      RouteForge.toast(error.message || 'Could not save route to database', 'error');
+    }
   };
   document.getElementById('new-route').onclick = () => location.href = 'plan-route.html';
 

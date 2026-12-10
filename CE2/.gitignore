@@ -1,17 +1,3 @@
-<<<<<<< HEAD
-# Secrets
-.env
-.env.*
-!.env.example
-
-# Dependencies
-node_modules/
-
-# OS/editor
-.DS_Store
-Thumbs.db
-.vscode/
-=======
 .DS_Store
 Thumbs.db
 .vscode/
@@ -20,4 +6,3 @@ Thumbs.db
 .env
 node_modules/
 dist/
->>>>>>> 52f2f5617ad7e7994f8bc92561a5c748c5b0dbe7
