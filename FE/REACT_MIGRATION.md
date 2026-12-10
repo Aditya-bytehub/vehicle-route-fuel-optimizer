@@ -17,18 +17,18 @@ npm run build
 
 Deploy the `dist` folder to Netlify. The existing Node/Express backend remains in `backend/` and is not redeployed by the frontend build.
 
-## Render API
+## Frontend structure
 
-The frontend API client uses:
+- `src/App.jsx` — small route resolver and page composition.
+- `src/pageRegistry.jsx` — maps URL page names to React page components.
+- `src/pages/` — one React component per application page.
+- `src/components/PageContent.jsx` — shared page-content boundary.
+- `src/hooks/` — page lifecycle hooks for legacy scripts and metadata.
+- `src/utils/legacyScripts.js` — compatibility loader for existing interactions.
+- `src/pages.json` — existing page markup metadata and legacy script lists.
 
-`https://routeforge-backend2-0.onrender.com/api`
+The application is split into page-level React components rather than one large `App.jsx`. Existing CSS, JavaScript interaction modules, API calls, and the Express backend are preserved. No backend files or API behavior were changed.
 
-Signup is sent to `POST /auth/signup` (full URL: `https://routeforge-backend2-0.onrender.com/api/auth/signup`). Other API calls use the same base URL.
+## Backend safety
 
-## Important
-
-- MongoDB and the backend remain the source of truth.
-- No demo users, demo routes, or demo vehicles are seeded into browser storage by the React app.
-- JWT session token remains in browser local storage as required by the existing API client.
-- Keep MongoDB URI, JWT secret, and all other backend secrets in Render environment variables or a private local `backend/.env`. Never put them in the frontend.
-- Existing HTML page bodies have been migrated into React's route page registry (`src/pages.json`); shared interactions continue through the existing frontend logic while pages are hosted by the React/Vite entry point.
+Keep MongoDB URI, JWT secret, and all backend secrets in Render environment variables or a private local `backend/.env`; never put them in the frontend.
