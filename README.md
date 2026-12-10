@@ -1,69 +1,106 @@
 # 🚚 RouteForge
 ### Intelligent Vehicle Route & Fuel Cost Optimizer
 
-**Optimizing delivery routes. Reducing travel distance. Making transportation more efficient.**
-
-RouteForge is an intelligent vehicle route optimization platform designed to improve multi-stop delivery planning using algorithmic optimization, geographical distance calculations and fuel cost estimation.
-
-Instead of simply finding directions between two locations, RouteForge focuses on determining a more efficient order in which multiple delivery stops should be visited.
+<p align="center">
+  <strong>Smarter Routes. Lower Fuel Costs. More Efficient Deliveries.</strong>
+</p>
 
 <p align="center">
-  <a href="https://routeforgeeee.netlify.app/"><strong>🌐 Live Application</strong></a> &nbsp; • &nbsp;
-  <a href="https://routeforge-backend2-0.onrender.com"><strong>⚙️ Backend</strong></a> &nbsp; • &nbsp;
-  <a href="https://github.com/Aditya-bytehub/vehicle-route-fuel-optimizer"><strong>📂 Source Code</strong></a>
+  An intelligent multi-stop vehicle route optimization platform that combines geographical distance calculations, heuristic algorithms, and fuel cost estimation to make delivery planning more efficient.
 </p>
+
+<p align="center">
+  <a href="https://routeforgeeee.netlify.app/"><strong>🌐 Live Application</strong></a>
+  &nbsp; • &nbsp;
+  <a href="https://routeforge-backend2-0.onrender.com"><strong>⚙️ Backend API</strong></a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/Aditya-bytehub/vehicle-route-fuel-optimizer"><strong>📂 GitHub Repository</strong></a>
+</p>
+
+---
+
+## 🌟 Overview
+
+RouteForge is a vehicle route optimization platform designed to solve an important logistics problem: **finding a more efficient sequence for visiting multiple delivery destinations.**
+
+Traditional navigation systems primarily focus on finding directions between locations. RouteForge takes this a step further by optimizing the order in which multiple delivery stops should be visited.
+
+The platform combines geographical distance calculations, algorithmic optimization, and vehicle-specific fuel cost estimation to help reduce unnecessary travel and improve delivery planning.
+
+Whether planning a small delivery route or managing multiple destinations, RouteForge provides an intelligent approach to route analysis and optimization.
 
 ---
 
 ## 🌐 Live Deployment
 
-| Component | Deployment |
+| Component | Technology / Platform |
 |---|---|
-| **Live Frontend** | [RouteForge Application](https://routeforgeeee.netlify.app/) |
-| **Backend Server** | [Render Backend](https://routeforge-backend2-0.onrender.com) |
-| **REST API Base** | [Backend API](https://routeforge-backend2-0.onrender.com/api) |
-| **Source Code** | [GitHub Repository](https://github.com/Aditya-bytehub/vehicle-route-fuel-optimizer) |
+| Frontend | Netlify |
+| Backend | Node.js + Express.js on Render |
+| Database | MongoDB Atlas |
+| API Architecture | REST API |
+| Authentication | JWT |
+| Source Control | Git & GitHub |
 
-**Deployment architecture:** Frontend hosted on Netlify, backend hosted on Render and database hosted on MongoDB Atlas.
+**Live Links**
+
+- 🌐 [RouteForge Application](https://routeforgeeee.netlify.app/)
+- ⚙️ [Backend Server](https://routeforge-backend2-0.onrender.com)
+- 🔌 [REST API Base URL](https://routeforge-backend2-0.onrender.com/api)
+- 📂 [GitHub Repository](https://github.com/Aditya-bytehub/vehicle-route-fuel-optimizer)
 
 ---
 
 ## 📸 Application Preview
 
-Add actual screenshots from your running application in the `screenshots/` directory.
+<p align="center">
+  <strong>01 — RouteForge Application</strong>
+</p>
 
-| Landing Page | Route Planning |
-|---|---|
-| ![Homepage](screenshots/homepage.png) | ![Route Planner](screenshots/route-planner.png) |
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b84cd9f3-75d1-4708-a34a-2914f7b7d109" width="100%" alt="RouteForge Application Screenshot"/>
+</p>
 
-| Optimization Results | Dashboard |
-|---|---|
-| ![Optimization Results](screenshots/optimization-results.png) | ![Dashboard](screenshots/dashboard.png) |
+<p align="center">
+  <strong>02 — RouteForge Interface</strong>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/959650a4-426e-44c0-9eb0-fcc43c10c8fa" width="100%" alt="RouteForge Interface Screenshot"/>
+</p>
 
 ---
 
-## 🎯 The Problem
+## 🎯 Problem Statement
 
-Planning multiple delivery stops efficiently is a common challenge in transportation and logistics.
+Multi-stop delivery planning is a challenging optimization problem in transportation and logistics.
 
-A route that visits every destination does not necessarily represent the shortest or most cost-efficient route.
+Visiting every destination does not necessarily mean that the selected route is efficient.
 
-Poor stop ordering can result in:
+An inefficient visiting sequence can lead to:
 
 - Unnecessary travelling distance.
 - Increased fuel consumption.
 - Higher transportation expenses.
-- Inefficient delivery planning.
+- Poor delivery planning.
+- Inefficient utilization of vehicles.
 
-RouteForge addresses this problem by applying route optimization techniques to multi-stop delivery scenarios.
+RouteForge addresses these challenges by applying algorithmic optimization techniques to improve multi-stop delivery route planning.
 
 ## 💡 Our Solution
 
-RouteForge calculates geographical distances between delivery locations, generates an initial visiting sequence and attempts to improve that sequence using optimization algorithms.
+RouteForge uses a combination of geographical calculations and optimization algorithms to generate and improve delivery routes.
 
-The platform also estimates fuel consumption and transportation costs, helping users understand the potential benefits of an optimized route.
+The platform:
 
-**The central idea: Finding a better sequence of delivery stops, not just finding directions to a destination.**
+1. Accepts delivery locations and geographical coordinates.
+2. Calculates distances between locations.
+3. Generates an initial route using the Nearest Neighbor algorithm.
+4. Improves the generated route using 2-Opt optimization.
+5. Estimates fuel consumption and transportation costs.
+6. Presents route information to help users compare results.
+
+**The objective is simple: Find a better sequence of delivery stops while minimizing estimated travel distance and fuel expenses.**
 
 ---
 
@@ -71,38 +108,44 @@ The platform also estimates fuel consumption and transportation costs, helping u
 
 ### 🗺️ Multi-Stop Route Planning
 - Plan routes involving multiple delivery destinations.
-- Organize delivery stops into a route.
-- Calculate distances between geographical locations.
+- Organize delivery stops into a structured route.
+- Calculate geographical distances between locations.
 
 ### 🧠 Intelligent Route Optimization
-- Generate an initial route using the Nearest Neighbor algorithm.
-- Refine the route using the 2-Opt optimization technique.
-- Compare the original and optimized route sequences.
+- Nearest Neighbor algorithm for initial route generation.
+- 2-Opt optimization for improving route sequences.
+- Comparison between initial and optimized routes.
+- Distance-focused route improvement.
 
-### ⛽ Fuel & Cost Estimation
+### ⛽ Fuel Consumption & Cost Estimation
 - Estimate fuel consumption using vehicle mileage.
-- Calculate estimated transportation expenses.
-- Compare original and optimized travel costs.
+- Calculate estimated fuel expenses.
+- Compare fuel costs for different route sequences.
+- Support vehicle-specific route cost analysis.
 
-### 📊 Route Analysis
+### 📊 Route Analytics
 - View route distance information.
-- Understand the difference between initial and optimized routes.
-- Evaluate potential distance and cost savings.
+- Analyze original and optimized route sequences.
+- Understand estimated distance and cost savings.
+- Review optimization results.
 
-### 🔐 Application & Backend
-- User authentication and account management.
-- REST API-based communication.
-- Persistent database support through MongoDB Atlas.
+### 🔐 Authentication & Data Management
+- User registration and login.
+- JWT-based authentication.
+- REST API integration.
+- Persistent database support using MongoDB Atlas.
 
 ---
 
 ## 🧠 Algorithms & Technical Approach
 
-RouteForge combines geographical calculations and optimization techniques to improve route planning.
+RouteForge combines geographical mathematics with heuristic optimization techniques.
 
 ### 1. Haversine Formula — Geographical Distance
 
-The Haversine formula calculates the great-circle distance between two geographical points using their latitude and longitude.
+The Haversine formula calculates the great-circle distance between two geographical points using latitude and longitude.
+
+**Formula:**
 
 \[
 a = \sin^2\left(\frac{\Delta\phi}{2}\right)
@@ -115,102 +158,114 @@ d = 2R\arctan2(\sqrt a,\sqrt{1-a})
 \]
 
 Where:
+
 - \(R\) = Earth's radius.
 - \(\phi\) = Latitude in radians.
 - \(\lambda\) = Longitude in radians.
 - \(d\) = Calculated geographical distance.
 
+This provides a mathematical foundation for calculating distances between delivery locations.
+
 ### 2. Nearest Neighbor — Initial Route Construction
 
-The Nearest Neighbor algorithm constructs an initial route by repeatedly selecting the closest unvisited delivery location.
+Nearest Neighbor is a greedy algorithm that constructs an initial route by repeatedly selecting the closest unvisited delivery location.
 
-**Approach:**
+**Algorithm Workflow:**
+
 1. Start from the selected depot.
-2. Calculate distances to unvisited locations.
+2. Calculate distances to all unvisited locations.
 3. Select the nearest location.
-4. Mark it as visited.
-5. Repeat until all locations have been visited.
+4. Mark that location as visited.
+5. Repeat until all destinations have been visited.
 
-This provides a simple initial solution to the multi-stop route planning problem.
+This generates an initial route that can subsequently be improved.
 
-### 3. 2-Opt — Route Improvement
+### 3. 2-Opt — Route Optimization
 
-The 2-Opt algorithm attempts to improve the initial route by removing inefficient connections and reversing route segments.
+The 2-Opt algorithm improves an existing route by removing inefficient connections and reversing selected route segments.
 
-It evaluates possible swaps and retains changes that reduce the overall route distance.
+It evaluates alternative edge combinations and retains changes that reduce the total route distance.
 
-This helps improve the initial route generated by Nearest Neighbor.
+**Benefits:**
+- Reduces unnecessary route crossings.
+- Improves the initial Nearest Neighbor solution.
+- Produces a more efficient visiting sequence.
 
 ### 4. Fuel Consumption & Cost Estimation
 
-Estimated fuel consumption:
+RouteForge estimates fuel consumption using the vehicle's mileage and total route distance.
+
+**Fuel Consumption:**
 
 \[
 \text{Fuel Used} =
 \frac{\text{Distance}}{\text{Vehicle Mileage}}
 \]
 
-Estimated fuel cost:
+**Fuel Cost:**
 
 \[
 \text{Fuel Cost} =
 \text{Fuel Used}\times\text{Fuel Price}
 \]
 
-The platform uses these calculations to compare estimated fuel expenses for different route sequences.
+These calculations help estimate transportation expenses and compare the potential cost benefits of route optimization.
 
 ---
 
 ## 🏗️ System Architecture
 
+RouteForge follows a frontend-backend architecture with a persistent database layer.
+
 ```text
-                 USER
-                   |
-                   v
-          RouteForge Frontend
-              (Netlify)
-                   |
-                   | HTTP / REST API
-                   v
-           Node.js + Express
-              (Render)
-                   |
-          +--------+--------+
-          |                 |
-          v                 v
-     Authentication    Route & Vehicle
-       Services           Services
-          |                 |
-          +--------+--------+
-                   |
-                   v
-              MongoDB Atlas
+                    USER
+                      |
+                      v
+             RouteForge Frontend
+                  (Netlify)
+                      |
+                      | HTTP / REST API
+                      |
+                      v
+              Node.js + Express
+                   (Render)
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+       Authentication    Route & Vehicle
+          Services          Services
+             |                 |
+             +--------+--------+
+                      |
+                      v
+                 MongoDB Atlas
 ```
 
 ### Application Workflow
 
 ```text
 User enters delivery locations
-            |
-            v
+             |
+             v
 Geographical distance calculation
-            |
-            v
+             |
+             v
 Initial route generation
-    (Nearest Neighbor)
-            |
-            v
+       (Nearest Neighbor)
+             |
+             v
 Route improvement
-        (2-Opt)
-            |
-            v
+          (2-Opt)
+             |
+             v
 Fuel and cost estimation
-            |
-            v
+             |
+             v
 Original vs Optimized comparison
-            |
-            v
-       Final Results
+             |
+             v
+         Final Results
 ```
 
 ---
@@ -219,11 +274,14 @@ Original vs Optimized comparison
 
 | Layer | Technologies |
 |---|---|
-| Frontend | HTML, CSS, JavaScript |
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
+| Frontend Tooling | Vite |
 | Backend | Node.js, Express.js |
 | Database | MongoDB Atlas |
-| Authentication | JWT |
+| Authentication | JSON Web Tokens (JWT) |
 | API Communication | REST APIs |
+| Optimization | Nearest Neighbor, 2-Opt |
+| Geographical Calculations | Haversine Formula |
 | Deployment | Netlify, Render |
 | Version Control | Git, GitHub |
 
@@ -231,46 +289,46 @@ Original vs Optimized comparison
 
 ## 📂 Project Structure
 
+The project is organized into separate frontend and backend modules.
+
 ```text
 vehicle-route-fuel-optimizer/
 │
-├── CE1/
-│
-├── CE2/
-│   └── frontend/
-│       ├── index.html
-│       ├── dashboard.html
-│       ├── css/
-│       ├── js/
-│       └── ...
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── hooks/
+│   ├── utils/
+│   ├── App.jsx
+│   └── main.jsx
 │
 ├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   └── server.js
-│   ├── package.json
-│   └── ...
+│   └── src/
+│       ├── config/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       └── server.js
 │
-├── screenshots/
-│
+├── css/
+├── public/
+├── index.html
+├── package.json
+├── vite.config.js
 └── README.md
 ```
-
-*The directory layout above represents the intended organization; adjust it if your actual repository differs.*
 
 ---
 
 ## ⚙️ Running the Project Locally
 
 ### Prerequisites
+
 - Node.js and npm.
-- MongoDB Atlas account or configured MongoDB connection.
+- MongoDB Atlas account or a configured MongoDB connection.
 - Git.
 
-### Step 1 — Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Aditya-bytehub/vehicle-route-fuel-optimizer.git
@@ -278,56 +336,88 @@ git clone https://github.com/Aditya-bytehub/vehicle-route-fuel-optimizer.git
 cd vehicle-route-fuel-optimizer
 ```
 
-### Step 2 — Start the Backend
+### 2. Configure the Backend
+
+Navigate to the backend directory:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file using the environment variable names expected by your backend configuration.
+Create a `.env` file using the environment variable names expected by the backend configuration.
 
-Configure your MongoDB connection string, JWT secret, port and allowed frontend origin.
+Configure:
 
-Start the server:
+- MongoDB connection string.
+- JWT secret.
+- Server port.
+- Allowed frontend origin.
+
+Start the backend:
 
 ```bash
 npm start
 ```
 
-### Step 3 — Open the Frontend
+### 3. Configure the Frontend
 
-Open the CE2 frontend directory and run `index.html` using VS Code Live Server or another local static web server.
+Open a new terminal and navigate to the frontend directory containing its `package.json`.
 
-### Step 4 — Access the Application
+Install dependencies:
 
-Open the local frontend URL in your browser and test the available features.
+```bash
+npm install
+```
 
-**Security:** Never commit `.env` files, MongoDB credentials or JWT secrets to GitHub.
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+### 4. Access the Application
+
+Open the local URL provided by Vite, typically:
+
+```text
+http://localhost:5173
+```
+
+**Security Note:** Never commit `.env` files, database credentials, JWT secrets, or other private configuration values to GitHub.
 
 ---
 
 ## 📈 Project Impact & Learning Outcomes
 
-Through RouteForge, the project demonstrates the practical application of:
+RouteForge demonstrates the practical implementation of computer science concepts in a real-world logistics application.
 
-- Greedy algorithms for initial route construction.
-- Local search optimization using 2-Opt.
-- Geographical calculations using latitude and longitude.
-- Fuel consumption and cost estimation.
-- Backend development and REST API integration.
-- Database connectivity and application deployment.
+Key learning outcomes include:
 
-The project also demonstrates how algorithmic thinking can be applied to a practical logistics problem.
+- Applying greedy algorithms to route construction.
+- Implementing local search optimization using 2-Opt.
+- Understanding geographical calculations using latitude and longitude.
+- Estimating vehicle fuel consumption and transportation costs.
+- Developing REST APIs using Node.js and Express.
+- Implementing JWT-based authentication.
+- Integrating MongoDB for persistent data management.
+- Building and deploying a full-stack web application.
+
+The project bridges theoretical algorithmic concepts with practical transportation and logistics challenges.
+
+---
 
 ## 🚀 Future Enhancements
+
+Potential improvements to RouteForge include:
 
 - Real road-network distance optimization.
 - Live traffic-aware route planning.
 - Delivery time-window constraints.
-- Multiple vehicle fleet optimization.
+- Multi-vehicle fleet optimization.
 - Machine learning-based delivery time prediction.
 - Advanced logistics analytics and reporting.
+- Real-time route tracking.
 
 ---
 
@@ -337,12 +427,18 @@ The project also demonstrates how algorithmic thinking can be applied to a pract
 B.E. — Artificial Intelligence and Machine Learning  
 Chitkara University
 
-**Project:** RouteForge — Vehicle Route & Fuel Cost Optimizer
+**Project:** RouteForge — Intelligent Vehicle Route & Fuel Cost Optimizer
 
-[GitHub Repository](https://github.com/Aditya-bytehub/vehicle-route-fuel-optimizer) | [Live Application](https://routeforgeeee.netlify.app/)
+<p align="center">
+  <a href="https://github.com/Aditya-bytehub/vehicle-route-fuel-optimizer">GitHub Repository</a>
+  &nbsp; • &nbsp;
+  <a href="https://routeforgeeee.netlify.app/">Live Application</a>
+</p>
 
 ---
 
 <p align="center">
-  <strong>RouteForge — Smarter Routes. Better Efficiency. Optimized Deliveries.</strong>
+  <strong>🚚 RouteForge</strong>
+  <br/>
+  Smarter Routes. Better Efficiency. Optimized Deliveries.
 </p>
